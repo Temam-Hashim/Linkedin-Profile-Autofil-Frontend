@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Manual theme toggle: dark: utilities follow <html class="dark"> (not only OS preference) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand: primary blue #2478C1, accent orange #F58E33 */
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-jp-blue: #2478c1;
+  --color-jp-blue-50: #e8f2fb;
+  --color-jp-blue-100: #d2e6f7;
+  --color-jp-blue-200: #a8cef0;
+  --color-jp-blue-600: #2478c1;
+  --color-jp-blue-700: #1d63a3;
+  --color-jp-blue-900: #153c66;
+
+  --color-jp-orange: #f58e33;
+  --color-jp-orange-50: #fff6ed;
+  --color-jp-orange-100: #ffe8d0;
+  --color-jp-orange-500: #f58e33;
+  --color-jp-orange-600: #e07520;
+
+  /* Legacy “brand” maps to Job Portal blue for existing utilities */
+  --color-brand-50: var(--color-jp-blue-50);
+  --color-brand-100: var(--color-jp-blue-100);
+  --color-brand-200: var(--color-jp-blue-200);
+  --color-brand-400: #4a9ad8;
+  --color-brand-500: #2478c1;
+  --color-brand-600: #2478c1;
+  --color-brand-700: var(--color-jp-blue-700);
+  --color-brand-800: #1a5084;
+  --color-brand-900: var(--color-jp-blue-900);
+}
+
+html {
+  font-family: var(--font-display);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen antialiased bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-jp-blue) 28%, transparent);
+}
+
+/* Pointer cursor on interactive controls (buttons + common patterns) */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
